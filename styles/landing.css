@@ -1,0 +1,165 @@
+/* Reset + Base */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+body, html {
+    height: 100%;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    scroll-behavior: smooth;
+    color: #fff;
+}
+
+/* Hero Section */
+.hero {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    background: url('your-background-image.jpg') no-repeat center center/cover;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.hero::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.7); /* Dark overlay */
+    z-index: 0;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 1;
+    max-width: 710px;
+    padding: 20px;
+}
+
+/* Logo top left */
+.logo {
+    position: absolute;
+    top: 30px;
+    left: 40px;
+    z-index: 2;
+    font-size: 2rem;
+    font-weight: 700;
+    color: #fff;
+}
+.hero {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    background: url("/styles/background.jpg") no-repeat center center/cover;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+/* Main heading + paragraph */
+.hero h1 {
+    font-size: 2.5rem;
+    font-weight: 300;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #aaa;
+}
+
+.hero p {
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin: 20px 0 40px;
+    line-height: 1.4;
+}
+
+/* Buttons */
+.buttons {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-bottom: 20px;
+}
+
+.btn {
+    padding: 12px 25px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    border: 2px solid #fff;
+    background: transparent;
+    color: #fff;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    border-radius: 3px;
+}
+
+.btn:hover {
+    background: #fff;
+    color: #111;
+    transform: translateY(-3px);
+}
+
+/* Small text below buttons */
+.small-links {
+    font-size: 0.85rem;
+    margin-top: 10px;
+    color: #bbb;
+}
+
+.small-links a {
+    color: #bbb;
+    text-decoration: none;
+    margin: 0 10px;
+}
+
+.small-links a:hover {
+    text-decoration: underline;
+}
+
+/* About Section */
+.about-section {
+    padding: 80px 40px;
+    background: #111;
+    color: #ccc;
+    text-align: center;
+}
+
+.about-section h2 {
+    font-size: 2rem;
+    margin-bottom: 20px;
+}
+
+.about-section p {
+    max-width: 700px;
+    margin: 0 auto;
+    line-height: 1.6;
+    font-size: 18px;
+    font-weight: 700;
+    text-align: justify;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .hero p {
+        font-size: 2rem;
+    }
+
+    .buttons {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .logo {
+        font-size: 1.5rem;
+        top: 20px;
+        left: 20px;
+    }
+}

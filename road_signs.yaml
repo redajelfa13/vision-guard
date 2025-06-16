@@ -1,0 +1,5 @@
+train: C:/Users/redaj/Downloads/archive (1)/images/train
+val: C:/Users/redaj/Downloads/archive (1)/images/val
+
+nc: 4
+names: ['trafficlight', 'stop', 'speedlimit', 'crosswalk']

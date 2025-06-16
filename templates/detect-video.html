@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>Video Detection</title>
+    <link rel="stylesheet" href="{{ url_for('serve_styles', filename='detect-video.css') }}" />
+</head>
+<body>
+
+    <div class="logo">Video Detector</div>
+
+    <div class="main-content">
+        <form method="POST" action="{{ url_for('process_video') }}" enctype="multipart/form-data" class="form-section">
+            <input type="file" name="file" accept="video/*" required />
+
+            <label for="model_choice">Choose a model:</label>
+            <select name="model_choice" id="model_choice">
+                <option value="custom">Custom YOLO (Traffic Signs)</option>
+                <option value="coco">COCO Model (General Objects)</option>
+            </select>
+
+            <button type="submit">Detect</button>
+        </form>
+
+        {% if result_video %}
+        <div class="result">
+            <h3>Result using {{ model_used }} model:</h3>
+            <video controls width="720">
+                <source src="{{ url_for('static', filename='outputs/output_video.mp4') }}?v={{ random }}" type="video/mp4" />
+                Your browser does not support the video tag.
+            </video>
+        </div>
+        {% endif %}
+    </div>
+    <!-- About Us section at page bottom -->
+    <footer class="about-us">
+        <h2>About This Project</h2>
+        <p>
+           <li>This project also implements real-time traffic sign and vehicle detection in video streams using the YOLOv5 model. Processing video frames continuously enables dynamic and ongoing monitoring of road scenes.</li>
+           <li>This project also implements real-time traffic sign and vehicle detection in video streams using the YOLOv5 model. Processing video frames continuously enables dynamic and ongoing monitoring of road scenes.</li>
+           <li>This real-time detection is essential for applications such as driver assistance systems, autonomous driving, and traffic surveillance, where immediate recognition of signs and vehicles is critical for safety and navigation.</li>
+           <li>The system processes each video frame individually, detecting traffic signs and vehicles as they appear, and overlays bounding boxes and labels on the moving objects in real time.</li>
+        </p>
+        <h3>The specific traffic sign classes detected by YOLOv5 in this project are:</h3>
+        <ul>
+            <li><strong>Traffic Light: </strong> Class 1</li>
+            <li><strong>Stop Sign: </strong> Class 2</li>
+            <li><strong>Speed Limit: </strong> Class 3</li>
+            <li><strong>Crosswalk: </strong> Class 4</li>
+            <p>The video detection module is optimized for smooth performance, balancing accuracy and speed to work effectively in live or recorded video inputs.
+
+</p>
+            
+        </ul>
+    </footer>
+</body>
+</html>

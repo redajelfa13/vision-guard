@@ -1,0 +1,151 @@
+/* Reset and base */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    min-height: 100vh;  /* full scrollable height */
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: #fff;
+    background: url("/styles/background.jpg") no-repeat center center/cover;
+    background-attachment: fixed; /* optional smooth scroll effect */
+    position: relative;
+    padding: 0;
+}
+
+/* Logo text */
+.logo {
+    position: absolute;
+    top: 30px;
+    left: 40px;
+    font-size: 2rem;
+    font-weight: 700;
+    color: #fff;
+    z-index: 2;
+}
+
+/* Main content */
+.main-content {
+    position: relative;
+    z-index: 1;
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 80px 30px 40px;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+    background: transparent;
+}
+
+/* Form fumée box */
+.form-section {
+    position: relative;
+    z-index: 3;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 15px;
+    width: 100%;
+    background: rgba(0, 0, 0, 0.6); /* localized dark overlay */
+    padding: 30px 30px 40px 30px;
+    border-radius: 15px;
+    box-shadow: 0 0 15px rgba(0,0,0,0.8);
+}
+
+/* Inputs and selects */
+input[type="file"],
+select {
+    width: 100%;
+    padding: 12px;
+    font-size: 1rem;
+    border-radius: 6px;
+    border: none;
+    background-color: rgba(255, 255, 255, 0.3);
+    color: #111;
+    margin-bottom: 15px;
+}
+
+/* Button */
+button {
+    padding: 12px 25px;
+    font-size: 1rem;
+    font-weight: 600;
+    border: none;
+    background-color: rgba(255, 255, 255, 0.6);
+    color: #111;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+button:hover {
+    background-color: rgba(255, 255, 255, 0.8);
+}
+
+/* Video result */
+.result {
+    margin-top: 40px;
+    text-align: center;
+}
+
+.result h3 {
+    font-size: 1.2rem;
+    margin-bottom: 20px;
+    color: #ddd;
+}
+
+video {
+    width: 100%;
+    max-width: 720px;
+    border-radius: 10px;
+    border: none;
+}
+
+/* About Us section */
+.about-us {
+    position: relative;
+    z-index: 2;
+    background-color: #000;
+    padding: 60px 50px;
+    color: #eee;
+    max-width: 1100px;
+    margin: 0 auto 80px auto;
+    border-radius: 15px;
+    font-size: 1.2rem;
+    line-height: 1.8;
+    box-shadow: 0 0 15px rgba(0,0,0,0.7);
+}
+
+.about-us h2 {
+    margin-bottom: 25px;
+    font-weight: 700;
+    font-size: 2.2rem;
+}
+
+.about-us h3 {
+    margin-top: 40px;
+    margin-bottom: 20px;
+    font-weight: 600;
+    font-size: 1.6rem;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .logo {
+        font-size: 1.5rem;
+        top: 20px;
+        left: 20px;
+    }
+
+    .main-content {
+        padding: 60px 20px 20px;
+    }
+
+    .form-section {
+        gap: 12px;
+        padding: 20px 20px 30px 20px;
+    }
+}

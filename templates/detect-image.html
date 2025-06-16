@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Image Detection</title>
+    <link rel="stylesheet" href="{{ url_for('serve_styles', filename='detect-image.css') }}">
+</head>
+<body>
+
+    <div class="logo">Image Detector</div>
+
+    <div class="main-content">
+
+        <!-- Detection form -->
+        <form method="POST" enctype="multipart/form-data" class="form-section">
+            <label for="file_input">Upload Image:</label>
+            <input type="file" name="file" id="file_input" accept="image/*" required />
+
+            <label for="model_choice">Choose a model:</label>
+            <select name="model_choice" id="model_choice">
+                <option value="custom">Custom YOLO (Traffic Signs)</option>
+                <option value="coco">COCO Model (General)</option>
+            </select>
+
+            <button type="submit">Detect</button>
+        </form>
+
+        {% if result_img %}
+        <div class="result">
+            <h3>Result using {{ model_used }} model:</h3>
+            <img src="{{ url_for('static', filename='outputs/output.jpg') }}?v={{ random }}" alt="Detected Image" />
+        </div>
+        {% endif %}
+
+    </div>
+
+    <!-- About Us section at page bottom -->
+    <footer class="about-us">
+        <h2>About This Project</h2>
+        <p>
+           <li>This project leverages the YOLOv5 deep learning model for fast and highly accurate object detection in images and videos. YOLOv5 is well-known for its efficiency, making it ideal for real-time traffic sign and vehicle detection.</li> 
+           <li>The model is trained and fine-tuned on the COCO dataset, a large-scale dataset containing diverse object categories. This ensures robust and reliable detection across various traffic scenarios and environments.</li> 
+            <li>The system focuses on detecting key traffic signs and vehicles from a single uploaded image, enabling practical applications such as driver assistance, traffic monitoring, and autonomous vehicle navigation.</li>
+            <li>Upon detection, the system highlights objects with bounding boxes and labels, providing a clear visual representation of the traffic elements present in the image.</li>
+        </p>
+        <h3>The specific traffic sign classes detected by YOLOv5 in this project are:</h3>
+        <ul>
+            <li><strong>Traffic Light: </strong> Class 1</li>
+            <li><strong>Stop Sign: </strong> Class 2</li>
+            <li><strong>Speed Limit: </strong> Class 3</li>
+            <li><strong>Crosswalk: </strong> Class 4</li>
+            <p>These classes are crucial for maintaining road safety and informing driving decisions.
+
+</p>
+            
+        </ul>
+    </footer>
+
+</body>
+</html>

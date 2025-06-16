@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vision Guard</title>
+    <link rel="stylesheet" href="{{ url_for('serve_styles', filename='landing.css') }}">
+</head>
+<body>
+
+    <!-- Logo / Brand -->
+    <div class="logo">Vision Guard</div>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content" id="upload">
+            <h1>Welcome to Vision Guard</h1>
+            <p>Revolutionizing traffic monitoring with next-gen computer vision.</p>
+
+            <div class="buttons">
+                <a href="{{ url_for('detect_image') }}" class="btn">Upload Image</a>
+                <a href="{{ url_for('detect_video') }}" class="btn">Upload Video</a>
+            </div>
+
+            <div class="small-links">
+                <a href="#upload">Start</a>
+                <a href="#about-section">About Us</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about-section" id="about-section">
+        <h2>About Us</h2>
+        <p>A project made by Reda Jelfa, Lahcen, and Mostapha, Vision Guard aims to develop a real-time object detection system focused on traffic environments. Built using YOLOv5 and the COCO dataset, the system is designed to detect and classify key elements such as pedestrians, cars, motorcycles, traffic lights, and road signs. The objective is to enhance road safety and awareness by leveraging deep learning technologies, with potential applications in autonomous driving, traffic monitoring, and smart city infrastructure..</p>
+    </section>
+
+</body>
+</html>

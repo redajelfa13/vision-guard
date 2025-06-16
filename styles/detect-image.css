@@ -1,0 +1,173 @@
+/* Reset and base */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body, html {
+    height: 100%;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: #fff;
+    background: url("/styles/background.jpg") no-repeat center center/cover;
+    position: relative;
+    padding: 0;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* Remove dark overlay from whole body */
+body::before {
+    display: none;
+}
+
+/* Logo text */
+.logo {
+    position: absolute;
+    top: 30px;
+    left: 40px;
+    font-size: 2rem;
+    font-weight: 700;
+    color: #fff;
+    z-index: 2;
+}
+
+/* Main content without background */
+.main-content {
+    position: relative;
+    z-index: 1;
+    max-width: 900px;
+    margin: 120px auto 60px auto; /* spacing top for logo */
+    padding: 0; /* no background padding here */
+    background: none;
+    border-radius: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 35px;
+}
+
+/* Add fumée container ONLY around the form */
+.form-section {
+    background: rgba(0, 0, 0, 0.4); /* semi-transparent dark */
+    padding: 40px 40px 60px 40px;
+    border-radius: 15px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 18px;
+    width: 100%;
+}
+
+/* Inputs and selects */
+input[type="file"],
+select {
+    width: 100%;
+    padding: 14px;
+    font-size: 1.1rem;
+    border-radius: 6px;
+    border: none;
+    background-color: rgba(255, 255, 255, 0.3);
+    color: #111;
+    margin-bottom: 15px;
+}
+
+/* Button */
+button {
+    padding: 14px 35px;
+    font-size: 1.1rem;
+    font-weight: 700;
+    border: none;
+    background-color: rgba(255, 255, 255, 0.7);
+    color: #111;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+button:hover {
+    background-color: rgba(255, 255, 255, 0.9);
+}
+
+/* Image result */
+.result {
+    margin-top: 40px;
+    text-align: center;
+}
+
+.result h3 {
+    font-size: 1.4rem;
+    margin-bottom: 25px;
+    color: #ddd;
+}
+
+img {
+    width: 100%;
+    max-width: 850px;
+    border-radius: 12px;
+    border: none;
+}
+
+/* About Us footer with full black background */
+.about-us {
+    background-color: #000; /* full black background */
+    padding: 40px 30px;
+    color: #eee;
+    max-width: 900px;
+    margin: 0 auto 60px auto;
+    border-radius: 15px;
+    font-size: 1rem;
+    line-height: 1.6;
+    box-shadow: 0 0 10px rgba(0,0,0,0.7);
+}
+
+.about-us h2 {
+    margin-bottom: 15px;
+    font-weight: 700;
+    font-size: 1.8rem;
+}
+
+.about-us h3 {
+    margin-top: 30px;
+    margin-bottom: 15px;
+    font-weight: 600;
+    font-size: 1.4rem;
+}
+
+.about-us ul {
+    list-style-type: disc;
+    padding-left: 20px;
+}
+
+.about-us li {
+    margin-bottom: 10px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .logo {
+        font-size: 1.5rem;
+        top: 20px;
+        left: 20px;
+    }
+
+    .main-content {
+        max-width: 90%;
+        margin: 100px auto 40px auto;
+        padding: 0;
+    }
+
+    .form-section {
+        padding: 30px 20px 40px 20px;
+    }
+
+    button {
+        width: 100%;
+    }
+
+    .about-us {
+        max-width: 90%;
+        margin: 0 auto 40px auto;
+        padding: 30px 20px;
+    }
+}
