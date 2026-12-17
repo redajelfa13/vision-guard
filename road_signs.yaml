@@ -1,5 +1,7 @@
-train: C:/Users/redaj/Downloads/archive (1)/images/train
-val: C:/Users/redaj/Downloads/archive (1)/images/val
+# path is relative to the yolov5/ folder, so this points to datasets/road_signs/ in the repo root
+path: ../datasets/road_signs
+train: images/train
+val: images/val
 
 nc: 4
 names: ['trafficlight', 'stop', 'speedlimit', 'crosswalk']
