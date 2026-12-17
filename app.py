@@ -1,3 +1,4 @@
+import argparse
 import os
 import random
 from flask import Flask, render_template, request, redirect, url_for, send_from_directory
@@ -17,13 +18,21 @@ device = 'cuda' if torch.cuda.is_available() else 'cpu'
 print(f"Using device: {device}")
 
 # Load models
-custom_model = torch.hub.load('yolov5', 'custom',
-    path=r'C:\Users\redaj\Downloads\archive (1)\yolov5\runs\train\exp5\weights\best.pt',
-    source='local')
-coco_model = torch.hub.load('yolov5', 'yolov5s', source='local')
+# Fine-tuned road-sign weights are not in the repo: pass --weights or put them in weights/best.pt
+parser = argparse.ArgumentParser()
+parser.add_argument('--weights', default=os.path.join(os.path.dirname(os.path.abspath(__file__)), 'weights', 'best.pt'))
+weights = parser.parse_known_args()[0].weights
 
-custom_model.to(device).eval()
+custom_model = None
+if os.path.isfile(weights):
+    custom_model = torch.hub.load('yolov5', 'custom', path=weights, source='local')
+    custom_model.to(device).eval()
+else:
+    print(f"No road-sign weights at {weights}: only the COCO model is available")
+coco_model = torch.hub.load('yolov5', 'yolov5s', source='local')
 coco_model.to(device).eval()
+
+NO_WEIGHTS = 'The road-sign model is not loaded. Start the app with --weights path/to/best.pt, or choose the COCO model.'
 
 
 @app.route('/')
@@ -49,6 +58,8 @@ def detect_image():
         file.save(img_path)
 
         model = custom_model if model_choice == 'custom' else coco_model
+        if model is None:
+            return NO_WEIGHTS, 400
         results = model(img_path)
         results.render()
 
@@ -80,6 +91,8 @@ def process_video():
     file.save(video_path)
 
     model = custom_model if model_choice == 'custom' else coco_model
+    if model is None:
+        return NO_WEIGHTS, 400
 
     cap = cv2.VideoCapture(video_path)
     width = int(cap.get(cv2.CAP_PROP_FRAME_WIDTH))
